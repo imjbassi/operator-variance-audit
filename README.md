@@ -2,6 +2,8 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23109850.svg)](https://doi.org/10.5281/zenodo.23109850)
 
+**What Can Three Seeds and Fifty Rollouts Resolve? A Preregistered Audit of Operator and Seed Variance on robomimic Multi-Human Benchmarks** was accepted at the CoRL 2026 SimBench2Real workshop and selected for a lightning talk ([OpenReview](https://openreview.net/forum?id=jmZMj6QkeI)).
+
 A preregistered audit of how the uncertainty reported on the robomimic Multi-Human (MH)
 benchmarks decomposes: training seed, which demonstrations are in the training set, which
 operators are in the training set, and evaluation (rollout) noise.
