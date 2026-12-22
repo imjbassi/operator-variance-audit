@@ -15,17 +15,19 @@
 # Stage 2 (re-evaluation):  -Mode stage2  (460 chunks, env/launch_stage2.sh)
 param([ValidateSet("train", "stage2")][string]$Mode = "train", [int]$Workers = 0)
 
-$repo = "/mnt/c/Users/jaive.DESKTOP-3TNM9JL/Desktop/operator-variance-audit"
+# WSL path of the repository, derived from this script's location (C:\x\y -> /mnt/c/x/y)
+$winRepo = Split-Path -Parent $PSScriptRoot
+$repo = "/mnt/" + $winRepo.Substring(0, 1).ToLower() + ($winRepo.Substring(2) -replace '\\', '/')
 if ($Mode -eq "train") {
     $total = 138; if ($Workers -le 0) { $Workers = 3 }
     $aliveCmd = "pgrep -fc scripts/run_queue.py"
     $doneCmd  = "find ~/ova/runs -name metrics.json -path '*/eval/*' | wc -l"
-    $launch   = "ARMS='A B C' NW=$Workers bash $repo/env/launch_workers.sh"
+    $launch   = "ARMS='A B C' NW=$Workers bash '$repo/env/launch_workers.sh'"
 } else {
     $total = 460; if ($Workers -le 0) { $Workers = 8 }
     $aliveCmd = "pgrep -fc scripts/eval_stage2_queue.py"
     $doneCmd  = "find ~/ova/runs -name 'rollouts_*.csv' -path '*/eval_stage2/*' | wc -l"
-    $launch   = "NW=$Workers bash $repo/env/launch_stage2.sh"
+    $launch   = "NW=$Workers bash '$repo/env/launch_stage2.sh'"
 }
 
 Add-Type -Namespace Win32 -Name Power -MemberDefinition @"

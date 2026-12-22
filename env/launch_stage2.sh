@@ -3,7 +3,7 @@
 # Usage: NW=8 bash env/launch_stage2.sh
 set -u
 NW=${NW:-8}
-REPO=${REPO:-/mnt/c/Users/jaive.DESKTOP-3TNM9JL/Desktop/operator-variance-audit}
+REPO=${REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
 cd "$REPO"
 source ~/ova/venv/bin/activate
 export MUJOCO_GL=egl
